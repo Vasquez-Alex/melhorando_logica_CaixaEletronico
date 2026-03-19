@@ -1,0 +1,127 @@
+<html>
+
+<head>
+
+	<script>
+		var saldo = 100.5; //Float
+		n_tentativas = 0;
+		var nome = prompt("Digite seu nome, por favor: ");
+		function inicio() {
+			if(n_tentativas >= 3){
+				alert("Usúario bloqueado, você passou do numero de tentativas. SAÍA!!!!")
+				inicio();
+			} else {
+				var senha = prompt("Digite sua senha: ");
+				if(senha == "3589"){	
+					var escolha = parseInt(prompt(' Olá ' + nome + ', é um prazer ter você aqui: \n' + ' Selecione uma opção 1.) Saldo 2.) extrato 3.) Saque 4.) Deposíto 5.) Transferencia 6.) Sair'));
+					switch(escolha){
+					case 1:
+						ver_saldo(); break
+					case 2:
+						ver_extrato(); break
+					case 3:
+						fazer_saque();
+						ver_saldo(); break
+					case 4:
+						fazer_deposito();
+						ver_saldo(); break
+					case 5:
+						transferir();
+						ver_saldo(); break
+					case 6:
+						sair(); break
+					default:
+						erro()
+					}
+				} else {
+					alert("Calma ae garanhão, digite a senha correta. se não te tiramos vagabunda.");
+					n_tentativas = n_tentativas + 1;
+					alert(' você já tentou ' + n_tentativas + ' vezes, caso seja 3 você será bloqueado.')
+				}
+				inicio();
+				}
+		}		
+
+		function ver_saldo() {
+			alert('Seu saldo atual é: ' + saldo);
+			inicio();
+		}
+
+		function fazer_deposito() {
+			var deposito = parseFloat(prompt('Qual o valor para depósito?'));
+			// Not a Number
+			if (isNaN(deposito) || deposito === '') {
+				alert('Por favor, informe um número:');
+				fazer_deposito();
+			} else {
+				if(deposito <= 0){
+					alert("Por favor, informe o valor um valor positivo para o deposito");
+					fazer_deposito();
+				} else {
+					saldo += deposito;
+					ver_saldo();
+				}
+			}
+		}
+
+		function fazer_saque() {
+			var saque = parseFloat(prompt('Qual o valor?'));
+			if (isNaN(saque) || saque === '') {
+				alert('Por favor, informe um número:');
+				fazer_saque();
+			} else {
+				var garantia = saldo;
+				saldo -= saque;
+				if(saldo <= 0){
+					alert("Operação não autorizada, você retirou mais do que tem");
+					saldo = garantia;
+					ver_saldo();
+				}
+				else{
+					alert("transação aprovada.");
+				}
+				
+				ver_saldo();
+			}
+		}
+
+		function ver_extrato(){
+			alert(" Supermercado Sonda: 440.46 \n Mercado da Ju: 20.77 \n Oticas Arujá: 307.80")
+		}
+
+		function transferir(){
+			var destinatario = parseFloat(prompt("Digite o numero da conta do destinatario: "));
+			if(!isNaN(destinatario)){
+				fazer_saque();
+			} else {
+				alert("Por favor, digite um numero e nada além disso.");
+				transferir();
+			}
+		}
+
+		function erro() {
+			alert('Por favor, informe um número entre 1 a 6');
+			inicio();
+		}
+
+		function sair() {
+			var confirma = confirm('Você deseja sair?');
+			if (confirma) {
+				alert('Nós agradecemos por utilizar os serviços do banco Luthor. \n ' + nome + ' foi um prazer ter você por aqui!');
+				window.close();
+			} else {
+				inicio();
+			}
+		}
+
+		
+		
+		inicio();
+	</script>
+</head>
+
+<body>
+
+</body>
+
+</html>
